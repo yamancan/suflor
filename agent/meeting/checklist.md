@@ -1,0 +1,7 @@
+- What the meeting is for, how long it takes, who will be there, and what I want to have at the end of it
+- The other side: who they are, what they are to me, what they want, what is new with them, what they may worry about
+- What was said or agreed before, and what is still open
+- What they will ask about the subject, about me and my work, about cost, time and who does what
+- The hard questions and the doubts, each in a question of its own
+- The numbers and names I need at hand
+- How I open, what I ask them, and how I ask for the next step, each under the words that bring it up: "Where shall we begin?"

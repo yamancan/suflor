@@ -1,0 +1,9 @@
+{
+    "version": 1,
+    "lineLength": 150,
+    "indentation": { "spaces": 4 },
+    "maximumBlankLines": 1,
+    "respectsExistingLineBreaks": true,
+    "lineBreakBeforeEachArgument": false,
+    "rules": { "OneVariableDeclarationPerLine": false, "NoAssignmentInExpressions": false, "ReplaceForEachWithForLoop": false }
+}

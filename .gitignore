@@ -1,0 +1,14 @@
+Suflor.app/
+SuflorChecks.app/
+__pycache__/
+.DS_Store
+.build/
+.vscode/
+.claude/
+.env*
+*.p8
+*.p12
+*.wav
+*.dmg
+*.zip
+briefs/

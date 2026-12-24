@@ -1,0 +1,3 @@
+#!/bin/sh
+# Nothing leaves this Mac before the checks pass and the app itself builds. Switched on once: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" && ./check.sh && ./build.sh

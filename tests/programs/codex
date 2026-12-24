@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Plays `codex`, stdlib. Answers with the number of the thread and the question. QUIT and BOTH end it without an answer, TOOL makes it reach for one."""
+import json, sys
+if sys.argv[1:] == ["login", "status"]: sys.exit(0)
+if sys.argv[1:3] == ["features", "list"]: print("shell_tool   stable   true"); sys.exit(0)
+if sys.argv[1:3] == ["mcp", "list"]: print('[{"name": "his.server"}]'); sys.exit(0)
+assert sys.argv[1] == "app-server" and "shell_tool" in sys.argv and "goals" not in sys.argv and 'mcp_servers={"his.server"={enabled=false}}' in sys.argv and 'notify=[]' in sys.argv
+def say(**event): print(json.dumps(event), flush=True)
+threads = 0
+for line in sys.stdin:
+    told = json.loads(line); about = told.get("params", {})
+    if told["method"] == "initialize": say(id=told["id"], result={})
+    elif told["method"] == "thread/start":
+        assert about["ephemeral"] and about["sandbox"] == "read-only" and about["approvalPolicy"] == "on-request"
+        threads += 1; say(id=told["id"], result={"thread": {"id": f"t{threads}"}})
+    elif told["method"] == "turn/start":
+        text = about["input"][0]["text"]
+        say(id=told["id"], result={})
+        if "BOTH" in text: sys.exit(1)
+        if "TOOL" in text: say(method="item/started", params={"item": {"type": "commandExecution"}}); continue
+        for part in ("codex ", about["threadId"], " " + text): say(method="item/agentMessage/delta", params={"delta": part})
+        say(method="turn/completed", params={"turn": {"status": "completed", "error": None}})
